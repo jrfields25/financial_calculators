@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Present Value Calculator
+{% endblock %}
+
+{% block main %}
+    <h1>Present Periodic Investment to Reach a Future Savings Amount</h1>
+    <form action="/present" method="POST">
+        <label for="amount">Future Desired Savings Amount ($):</label>
+        <input type="number" name="amount" id="amount" required><br><br>
+
+        <label for="rate">Annual Interest Rate (%):</label>
+        <input type="number" min="0" max="100" step="0.01" name="rate" id="rate" required><br><br>
+
+        <label for="times">Number of Annual Periodic Investments:</label>
+        <input type="number" min="1" max="365" name="times" id="times" required><br><br>
+
+        <label for="years">Number of Years:</label>
+        <input type="number" name="years" id="years" required><br><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if amount %}
+        <h2>Results:</h2>
+        <p>Future Desired Savings Amount: ${{ amount }}</p>
+        <p>Rate: {{ rate }}%</p>
+        <p>Periodic Investments Per Year: {{ times }}</p>
+        <p>Years: {{ years }}</p>
+        <p>Periodic Investment: ${{ principal | round(2) }}</p>
+        <p>Interest Earned: ${{ interest | round(2) }}</p>
+    {% endif %}
+
+{% endblock %}
